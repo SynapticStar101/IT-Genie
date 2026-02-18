@@ -1,0 +1,17 @@
+{
+  "permissions": {
+    "allow": [
+      "Read(//c/Users/Chris/OneDrive/Documents/GitHub/**)",
+      "Read(//c/Users/Chris/**)",
+      "Bash(gh repo view:*)",
+      "Bash(git ls-remote:*)",
+      "WebFetch(domain:api.github.com)",
+      "Bash(powershell -ExecutionPolicy Bypass -File:*)",
+      "Bash(git -C \"C:/Users/Chris/OneDrive/Documents/GitHub/IT-Genie\" add index.html staticwebapp.config.json manifest.json sw.js .gitignore README.md DEPLOY.md css js icons .github)",
+      "Bash(git -C:*)"
+    ],
+    "additionalDirectories": [
+      "C:\\Users\\Chris\\AppData\\Local\\Temp"
+    ]
+  }
+}
