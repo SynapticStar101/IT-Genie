@@ -1,0 +1,78 @@
+# ═══════════════════════════════════════════════════════════
+#  IT Genie — Azure Static Web Apps CI/CD Pipeline
+#  Triggers on push to main and on pull requests
+# ═══════════════════════════════════════════════════════════
+
+name: 🧞 Deploy IT Genie to Azure Static Web Apps
+
+on:
+  push:
+    branches:
+      - main
+  pull_request:
+    types: [opened, synchronize, reopened, closed]
+    branches:
+      - main
+
+jobs:
+  # ─── Build & Deploy (on push or open PR) ──────────────────
+  build_and_deploy:
+    name: Build and Deploy
+    if: >
+      github.event_name == 'push' ||
+      (github.event_name == 'pull_request' && github.event.action != 'closed')
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: 📥 Checkout repository
+        uses: actions/checkout@v4
+        with:
+          submodules: true
+          lfs: false
+
+      # Optional: Lint HTML (add more quality checks here as needed)
+      - name: 🔍 Validate HTML structure
+        run: |
+          if [ ! -f "index.html" ]; then
+            echo "ERROR: index.html not found at repo root!" && exit 1
+          fi
+          if [ ! -f "staticwebapp.config.json" ]; then
+            echo "ERROR: staticwebapp.config.json not found!" && exit 1
+          fi
+          if [ ! -f "manifest.json" ]; then
+            echo "ERROR: manifest.json not found!" && exit 1
+          fi
+          echo "✅ All required files present"
+
+      - name: 🚀 Deploy to Azure Static Web Apps
+        id: deploy
+        uses: Azure/static-web-apps-deploy@v1
+        with:
+          azure_static_web_apps_api_token: ${{ secrets.AZURE_STATIC_WEB_APPS_API_TOKEN }}
+          repo_token: ${{ secrets.GITHUB_TOKEN }}
+          action: upload
+          # Root of the app — all files are at repo root
+          app_location: "/"
+          # No build step needed (pure static HTML/CSS/JS)
+          output_location: ""
+          # No Azure Functions API
+          api_location: ""
+          # Skip npm install since there's no package.json build step
+          skip_app_build: true
+
+      - name: ✅ Deployment successful
+        if: success()
+        run: echo "🧞 IT Genie is live! URL — ${{ steps.deploy.outputs.static_web_app_url }}"
+
+  # ─── Close PR Preview Environment ─────────────────────────
+  close_pull_request:
+    name: Close PR Preview
+    if: github.event_name == 'pull_request' && github.event.action == 'closed'
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: 🧹 Close pull request preview
+        uses: Azure/static-web-apps-deploy@v1
+        with:
+          azure_static_web_apps_api_token: ${{ secrets.AZURE_STATIC_WEB_APPS_API_TOKEN }}
+          action: close

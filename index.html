@@ -1,0 +1,201 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+
+  <!-- Primary Meta -->
+  <title>IT Genie — Network Troubleshooting Wizard</title>
+  <meta name="description" content="Interactive IT training — troubleshoot Cisco VPN, Firewalls, Meraki, and WiFi step by step. Your wish to fix is my command!" />
+  <meta name="keywords" content="IT training, Cisco VPN, Meraki, firewall troubleshooting, WiFi, AnyConnect, network support, IT onboarding" />
+  <meta name="author" content="IT Genie" />
+  <meta name="theme-color" content="#6b21a8" />
+  <meta name="color-scheme" content="dark" />
+
+  <!-- Open Graph / Social Sharing -->
+  <meta property="og:type"        content="website" />
+  <meta property="og:title"       content="IT Genie — Your Wish To Fix Is My Command!" />
+  <meta property="og:description" content="Interactive network troubleshooting training. Master Cisco VPN, Firewalls, Meraki, and WiFi — earn XP, unlock achievements!" />
+  <meta property="og:image"       content="/icons/og-preview.png" />
+  <meta property="og:site_name"   content="IT Genie" />
+
+  <!-- Twitter Card -->
+  <meta name="twitter:card"        content="summary_large_image" />
+  <meta name="twitter:title"       content="IT Genie — Network Troubleshooting Wizard" />
+  <meta name="twitter:description" content="Learn network troubleshooting the fun, interactive way." />
+  <meta name="twitter:image"       content="/icons/og-preview.png" />
+
+  <!-- PWA / Install -->
+  <link rel="manifest" href="/manifest.json" />
+  <meta name="mobile-web-app-capable"             content="yes" />
+  <meta name="apple-mobile-web-app-capable"       content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta name="apple-mobile-web-app-title"         content="IT Genie" />
+  <link rel="apple-touch-icon"   href="/icons/icon-192.png" />
+
+  <!-- Favicon -->
+  <link rel="icon" type="image/svg+xml" href="/icons/icon.svg" />
+  <link rel="icon" type="image/png"     href="/icons/icon-192.png" sizes="192x192" />
+
+  <!-- Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800;900&family=Orbitron:wght@700;900&display=swap" rel="stylesheet" />
+
+  <!-- Styles -->
+  <link rel="stylesheet" href="/css/style.css" />
+</head>
+<body>
+  <div id="app">
+
+    <!-- ═══════════════════════════════════════════
+         SCREEN 1: WELCOME
+    ═══════════════════════════════════════════ -->
+    <div id="screen-welcome" class="screen active">
+      <div class="stars" id="stars"></div>
+      <div class="welcome-content">
+
+        <div class="genie-lamp-wrap">
+          <div class="lamp-glow"></div>
+          <div class="lamp-emoji">🪔</div>
+          <div class="smoke-ring s1"></div>
+          <div class="smoke-ring s2"></div>
+          <div class="smoke-ring s3"></div>
+          <div class="genie-pop">🧞</div>
+        </div>
+
+        <h1 class="app-title">
+          <span class="title-it">IT</span><span class="title-genie">GENIE</span>
+        </h1>
+        <p class="app-tagline">✨ Your Wish To Fix Is My Command! ✨</p>
+        <p class="app-subtitle">Master Network Troubleshooting the Magical Way</p>
+
+        <div class="speech-bubble welcome-bubble">
+          <div class="bubble-avatar">🧞</div>
+          <p>
+            Greetings, young IT apprentice! I am the <strong>IT Genie</strong> — summoned from the depths
+            of the data center to guide you through the mystical arts of network troubleshooting.
+            Together we shall conquer <strong>Cisco VPNs</strong>, <strong>Firewalls</strong>,
+            <strong>Meraki devices</strong>, and the treacherous realm of <strong>WiFi</strong>.
+            Are you ready to begin your quest?
+          </p>
+        </div>
+
+        <button class="btn-primary glow-btn" onclick="App.startApp()">
+          ✨ Make Your Wish ✨
+        </button>
+
+        <div class="badge-row">
+          <span class="badge badge-vpn">🔐 Cisco VPN</span>
+          <span class="badge badge-fw">🛡️ Firewalls</span>
+          <span class="badge badge-meraki">📡 Meraki</span>
+          <span class="badge badge-wifi">📶 WiFi</span>
+        </div>
+
+        <!-- PWA Install Banner (shown by JS when installable) -->
+        <div id="pwa-install-bar" style="display:none;margin-top:1.2rem;text-align:center">
+          <button id="btn-pwa-install" class="btn-install">
+            📲 Install App — Works Offline
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <!-- ═══════════════════════════════════════════
+         SCREEN 2: MAIN MENU
+    ═══════════════════════════════════════════ -->
+    <div id="screen-menu" class="screen">
+      <header class="app-header">
+        <div class="header-brand">🧞 <span>IT Genie</span></div>
+        <div class="header-right">
+          <span class="xp-badge" id="xp-display">⭐ 0 XP</span>
+          <div class="progress-wrap">
+            <div class="progress-label" id="progress-label">0 / 4 Mastered</div>
+            <div class="progress-bar"><div class="progress-fill" id="progress-fill"></div></div>
+          </div>
+        </div>
+      </header>
+
+      <div class="menu-body">
+        <div class="genie-row">
+          <span class="genie-face">🧞</span>
+          <div class="speech-bubble-mini">
+            <p id="genie-menu-msg">Choose your quest, apprentice! Each realm holds powerful knowledge. Complete all four to become a Network Wizard!</p>
+          </div>
+        </div>
+
+        <h2 class="section-title">⚡ Choose Your Troubleshooting Quest</h2>
+        <div class="module-grid" id="module-grid">
+          <!-- injected by JS -->
+        </div>
+
+        <div class="achievements-section" id="achievements-section">
+          <!-- injected by JS -->
+        </div>
+      </div>
+    </div>
+
+    <!-- ═══════════════════════════════════════════
+         SCREEN 3: MODULE (scenario list)
+    ═══════════════════════════════════════════ -->
+    <div id="screen-module" class="screen">
+      <header class="app-header">
+        <button class="btn-back" onclick="App.goToMenu()">← Back</button>
+        <div class="header-brand">🧞 <span>IT Genie</span></div>
+        <span class="xp-badge" id="module-xp-display">⭐ 0 XP</span>
+      </header>
+      <div class="module-body" id="module-body">
+        <!-- injected by JS -->
+      </div>
+    </div>
+
+    <!-- ═══════════════════════════════════════════
+         SCREEN 4: SCENARIO (interactive walkthrough)
+    ═══════════════════════════════════════════ -->
+    <div id="screen-scenario" class="screen">
+      <header class="app-header">
+        <button class="btn-back" onclick="App.backToModule()">← Back</button>
+        <div class="header-brand">🧞 <span>IT Genie</span></div>
+        <div class="step-counter" id="step-counter">Step 1 of 1</div>
+      </header>
+      <div class="scenario-body" id="scenario-body">
+        <!-- injected by JS -->
+      </div>
+    </div>
+
+    <!-- ═══════════════════════════════════════════
+         SCREEN 5: MODULE COMPLETE
+    ═══════════════════════════════════════════ -->
+    <div id="screen-complete" class="screen">
+      <div class="complete-body" id="complete-body">
+        <!-- injected by JS -->
+      </div>
+    </div>
+
+    <!-- ═══════════════════════════════════════════
+         SCREEN 6: ALL DONE / GRAND WIZARD
+    ═══════════════════════════════════════════ -->
+    <div id="screen-grand" class="screen">
+      <div class="grand-body" id="grand-body">
+        <!-- injected by JS -->
+      </div>
+    </div>
+
+  </div><!-- /#app -->
+
+  <!-- Command Reference Modal -->
+  <div id="cmd-modal" class="modal-overlay" role="dialog" aria-modal="true" aria-label="Command Reference" onclick="App.closeModal()">
+    <div class="modal-box" onclick="event.stopPropagation()">
+      <button class="modal-close" onclick="App.closeModal()" aria-label="Close dialog">✕</button>
+      <div id="modal-content"></div>
+    </div>
+  </div>
+
+  <!-- Toast -->
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+  <script src="/js/data.js"></script>
+  <script src="/js/app.js"></script>
+</body>
+</html>

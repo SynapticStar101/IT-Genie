@@ -1,0 +1,66 @@
+{
+  "name": "IT Genie — Network Troubleshooting Wizard",
+  "short_name": "IT Genie",
+  "description": "Interactive IT training for Cisco VPN, Firewalls, Meraki, and WiFi troubleshooting. Your wish to fix is my command!",
+  "start_url": "/",
+  "scope": "/",
+  "display": "standalone",
+  "orientation": "any",
+  "background_color": "#1a0a2e",
+  "theme_color": "#6b21a8",
+  "lang": "en",
+  "categories": ["education", "productivity", "utilities"],
+  "icons": [
+    {
+      "src": "/icons/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any maskable"
+    },
+    {
+      "src": "/icons/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any maskable"
+    },
+    {
+      "src": "/icons/icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any"
+    }
+  ],
+  "screenshots": [
+    {
+      "src": "/icons/screenshot-desktop.png",
+      "sizes": "1280x720",
+      "type": "image/png",
+      "form_factor": "wide",
+      "label": "IT Genie — Desktop View"
+    },
+    {
+      "src": "/icons/screenshot-mobile.png",
+      "sizes": "390x844",
+      "type": "image/png",
+      "form_factor": "narrow",
+      "label": "IT Genie — Mobile View"
+    }
+  ],
+  "shortcuts": [
+    {
+      "name": "Cisco VPN Training",
+      "short_name": "VPN",
+      "description": "Jump into Cisco VPN troubleshooting scenarios",
+      "url": "/?module=vpn",
+      "icons": [{ "src": "/icons/icon-192.png", "sizes": "192x192" }]
+    },
+    {
+      "name": "Meraki Training",
+      "short_name": "Meraki",
+      "description": "Jump into Meraki troubleshooting scenarios",
+      "url": "/?module=meraki",
+      "icons": [{ "src": "/icons/icon-192.png", "sizes": "192x192" }]
+    }
+  ],
+  "prefer_related_applications": false
+}

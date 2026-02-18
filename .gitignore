@@ -1,0 +1,36 @@
+# OS generated
+.DS_Store
+.DS_Store?
+._*
+.Spotlight-V7
+.Trashes
+ehthumbs.db
+Thumbs.db
+desktop.ini
+
+# Editor
+.vscode/settings.json
+.idea/
+*.swp
+*.swo
+
+# Azure SWA local dev
+.swa/
+swa-cli.config.json
+local.settings.json
+
+# Node (if you ever add build tools)
+node_modules/
+npm-debug.log
+.npm/
+
+# Generated / build output
+dist/
+build/
+.cache/
+
+# Secrets — NEVER commit these
+*.env
+.env.local
+.env.production
+secrets.json
